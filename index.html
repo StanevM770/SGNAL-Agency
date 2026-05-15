@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGNAL Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --surface: rgba(15, 20, 33, 0.95);
+      --surface-soft: rgba(255, 255, 255, 0.06);
+      --text: #f5f8ff;
+      --muted: #9bb3ff;
+      --accent: #0066ff;
+      --accent-soft: rgba(0, 102, 255, 0.16);
+      --shadow: 0 25px 80px rgba(0, 102, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, rgba(0, 102, 255, 0.1), transparent 35%),
+                  radial-gradient(circle at right, rgba(0, 102, 255, 0.08), transparent 28%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle at 20% 15%, rgba(0, 102, 255, 0.16), transparent 22%),
+                        radial-gradient(circle at 80% 35%, rgba(0, 102, 255, 0.12), transparent 18%),
+                        linear-gradient(115deg, rgba(0, 102, 255, 0.08), transparent 35%, rgba(255, 255, 255, 0));
+      mix-blend-mode: screen;
+      opacity: 0.95;
+      z-index: -2;
+    }
+
+    body::after {
+      animation: pulseBackground 18s ease-in-out infinite;
+      opacity: 0.55;
+      filter: blur(1px);
+    }
+
+    @keyframes pulseBackground {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.05) translateY(-8px); }
+    }
+
+    .page {
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(18px);
+      background: rgba(10, 10, 10, 0.82);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 88vh;
+      display: grid;
+      place-items: center;
+      padding: 72px 0 32px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(30px);
+      opacity: 0.45;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      background: rgba(0, 102, 255, 0.24);
+      top: 8%;
+      left: -10%;
+    }
+
+    .hero::after {
+      width: 420px;
+      height: 420px;
+      background: rgba(255, 255, 255, 0.08);
+      bottom: 8%;
+      right: -10%;
+    }
+
+    .hero-grid {
+      width: 100%;
+      display: grid;
+      gap: 28px;
+      align-items: start;
+      grid-template-columns: minmax(0, 1.1fr);
+      z-index: 1;
+    }
+
+    .hero-copy {
+      max-width: 780px;
+      background: rgba(11, 15, 29, 0.76);
+      border: 1px solid rgba(0, 102, 255, 0.18);
+      border-radius: 28px;
+      padding: 42px 48px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: var(--accent);
+      display: inline-block;
+      opacity: 0.7;
+    }
+
+    .hero-copy h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3.2rem, 5vw, 5rem);
+      line-height: 0.95;
+      margin: 20px 0 16px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .typewriter {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .typewriter span {
+      color: var(--accent);
+      min-width: 180px;
+      white-space: nowrap;
+    }
+
+    .typewriter .cursor {
+      width: 3px;
+      height: 1.4rem;
+      background: var(--accent);
+      animation: blink 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 26px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), #78b7ff);
+      color: #0a0a0a;
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .btn:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .ticker {
+      margin-top: 32px;
+      padding: 20px 22px;
+      border-radius: 24px;
+      background: rgba(9, 11, 19, 0.7);
+      border: 1px solid rgba(0, 102, 255, 0.18);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker::before {
+      content: " ";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10,10,10,0.95), transparent 35%, transparent 65%, rgba(10,10,10,0.95));
+      pointer-events: none;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 42px;
+      animation: tickerMove 18s linear infinite;
+      padding-left: 100%;
+    }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    .ticker-item {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      color: var(--text);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .section {
+      margin-top: 60px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      margin: 0;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .flip-card {
+      perspective: 1200px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      min-height: 280px;
+      transform-style: preserve-3d;
+      transition: transform 0.7s ease;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      padding: 28px;
+      border-radius: 26px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(11, 16, 35, 0.92);
+    }
+
+    .flip-face h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    .flip-face p {
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .flip-face .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      background: rgba(0, 102, 255, 0.12);
+      color: var(--accent);
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, rgba(0,102,255,0.14), rgba(6, 10, 24, 0.96));
+    }
+
+    .process-line {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: center;
+      position: relative;
+      margin-top: 26px;
+    }
+
+    .process-line::before {
+      content: "";
+      position: absolute;
+      inset: 50% 5% auto 5%;
+      height: 2px;
+      background: rgba(255,255,255,0.1);
+      z-index: 0;
+    }
+
+    .process-step {
+      position: relative;
+      z-index: 1;
+      background: rgba(11, 13, 25, 0.95);
+      border: 1px solid rgba(0, 102, 255, 0.16);
+      padding: 24px 20px;
+      border-radius: 24px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .process-step span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 102, 255, 0.16);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .process-step h3 {
+      margin: 16px 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .process-step p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .case-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .case-card {
+      background: rgba(12, 17, 32, 0.96);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .case-card h3 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .case-card .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .case-card .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .metric {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(0, 102, 255, 0.08);
+      border: 1px solid rgba(0, 102, 255, 0.16);
+      min-width: 120px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .calculator {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(280px, 1fr) 380px;
+      align-items: start;
+    }
+
+    .calculator-panel,
+    .calculator-summary {
+      background: rgba(11, 15, 29, 0.96);
+      border: 1px solid rgba(0, 102, 255, 0.16);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .calculator-panel label {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .calculator-panel input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+      margin-right: 10px;
+    }
+
+    .calculator-panel .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .calculator-summary h3 {
+      margin: 0 0 22px;
+      font-size: 1.6rem;
+    }
+
+    .calculator-summary .total {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 18px 0;
+    }
+
+    .calculator-summary p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .team-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .team-card {
+      background: rgba(11, 15, 29, 0.96);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 26px;
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .team-card .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(0,102,255,0.2), rgba(255,255,255,0.08));
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .team-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .team-card span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .team-card p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .counters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .counter-card {
+      border-radius: 26px;
+      padding: 30px;
+      background: rgba(11, 15, 29, 0.96);
+      border: 1px solid rgba(0, 102, 255, 0.15);
+      box-shadow: var(--shadow);
+      text-align: center;
+      min-height: 170px;
+    }
+
+    .counter-card strong {
+      display: block;
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .counter-card span {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .contact-panel,
+    .contact-sidebar {
+      background: rgba(11, 15, 29, 0.96);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .stepper {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .stepper button {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      padding: 14px 12px;
+      border-radius: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .stepper button.active {
+      background: var(--accent);
+      color: #0a0a0a;
+      border-color: var(--accent);
+    }
+
+    .step-panel {
+      display: none;
+      gap: 20px;
+    }
+
+    .step-panel.active {
+      display: grid;
+    }
+
+    .service-option {
+      display: grid;
+      gap: 10px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .service-option label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .service-option small {
+      color: var(--muted);
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font: inherit;
+    }
+
+    .field textarea { min-height: 140px; resize: vertical; }
+
+    .confirm-list {
+      display: grid;
+      gap: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .confirm-list div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .confirm-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 60px;
+      background: #07070b;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 28px;
+      padding: 34px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer p,
+    .footer span {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .footer .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    .footer .footer-links a { color: inherit; text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .calculator,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .process-line {
+        grid-template-columns: 1fr;
+      }
+
+      .process-line::before { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 24px 18px 48px; }
+      .hero-copy { padding: 32px 24px; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+      .nav-links { gap: 14px; }
+      .hero { min-height: auto; padding-top: 48px; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .ticker-track { animation: tickerMove 24s linear infinite; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand"><span>SIGNAL</span> Agency</div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#cases">Cases</a>
+        <a href="#calculator">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Digital performance lab</div>
+          <h1>SIGNAL Agency builds the future of modern marketing.</h1>
+          <p>Strategic campaigns, data-driven growth, and creative execution for ambitious brands ready to scale with confidence.</p>
+          <div class="typewriter">
+            <span id="typewriter-text">We Grow Brands</span>
+            <div class="cursor"></div>
+          </div>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">Start a project</a>
+            <a href="#cases" class="btn-secondary">View case studies</a>
+          </div>
+        </div>
+
+        <div class="ticker">
+          <div class="ticker-track">
+            <div class="ticker-item">Lumen Media</div>
+            <div class="ticker-item">Pulse Co.</div>
+            <div class="ticker-item">Nova Labs</div>
+            <div class="ticker-item">Velocity Group</div>
+            <div class="ticker-item">Aurora Sales</div>
+            <div class="ticker-item">Neon Retail</div>
+            <div class="ticker-item">Orbit Health</div>
+            <div class="ticker-item">Skyline Events</div>
+            <div class="ticker-item">Lumen Media</div>
+            <div class="ticker-item">Pulse Co.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Services designed for growth</h2>
+          <p>We combine innovation, analytics, and creative strategy across digital channels so your brand can capture attention and convert consistently.</p>
+        </div>
+      </div>
+      <div class="grid service-grid">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-face">
+              <div class="icon">SEO</div>
+              <h3>SEO</h3>
+              <p>Optimized search visibility, faster load experience, and local ranking strategies designed to keep your brand discoverable.</p>
+            </div>
+            <div class="flip-face flip-card-back">
+              <h3>SEO Strategy</h3>
+              <p>Keyword research, technical audits, content mapping, and ongoing optimization to amplify organic traffic and quality leads.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-face">
+              <div class="icon">Ads</div>
+              <h3>Paid Ads</h3>
+              <p>Precision-targeted campaigns across search, social, and display that turn clicks into conversions with measurable ROI.</p>
+            </div>
+            <div class="flip-face flip-card-back">
+              <h3>Paid Growth</h3>
+              <p>Performance media setup, bid optimization, and creative testing that scales spend intelligently while protecting margins.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-face">
+              <div class="icon">SMM</div>
+              <h3>Social Media</h3>
+              <p>Community-driven brand storytelling, campaign launch support, and social content scaled for reach and engagement.</p>
+            </div>
+            <div class="flip-face flip-card-back">
+              <h3>Social Strategy</h3>
+              <p>Platform-specific creative, publishing cadence, and analytics that build loyalty, visibility, and momentum.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-face">
+              <div class="icon">Web</div>
+              <h3>Web Design</h3>
+              <p>Responsive sites that combine modern aesthetics, fast performance, and seamless conversion journeys.</p>
+            </div>
+            <div class="flip-face flip-card-back">
+              <h3>Digital Experience</h3>
+              <p>User-first UI, conversion funnels, and mobile-friendly layouts that turn visitors into customers.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-face">
+              <div class="icon">Mail</div>
+              <h3>Email Marketing</h3>
+              <p>Automated nurture journeys, campaigns, and retention funnels that keep your audience engaged and converting.</p>
+            </div>
+            <div class="flip-face flip-card-back">
+              <h3>Email Funnels</h3>
+              <p>Segmented messaging, performance tracking, and campaign optimization to maximize recurring revenue and loyalty.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-face">
+              <div class="icon">Data</div>
+              <h3>Analytics</h3>
+              <p>Clear reporting, KPIs, and dashboarding so you can act on results instead of guessing what works.</p>
+            </div>
+            <div class="flip-face flip-card-back">
+              <h3>Measurement</h3>
+              <p>Attribution tracking, conversion optimization, and insights that inform smarter campaigns and stronger growth.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Our process</h2>
+          <p>From discovery to launch, we follow a smooth cycle that keeps strategy, execution, and results aligned.</p>
+        </div>
+      </div>
+      <div class="process-line">
+        <div class="process-step">
+          <span>1</span>
+          <h3>Discovery</h3>
+          <p>We audit your brand, audience, and current performance to identify high-impact opportunities.</p>
+        </div>
+        <div class="process-step">
+          <span>2</span>
+          <h3>Strategy</h3>
+          <p>We create a tailored plan that aligns messaging, channels, and campaign goals to your growth targets.</p>
+        </div>
+        <div class="process-step">
+          <span>3</span>
+          <h3>Execute</h3>
+          <p>We build campaigns, creative assets, and systems that deliver measurable results on schedule.</p>
+        </div>
+        <div class="process-step">
+          <span>4</span>
+          <h3>Grow</h3>
+          <p>We analyze performance, refine tactics, and scale the programs that drive revenue over time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Case studies</h2>
+          <p>Real brand stories with measurable outcomes � stronger traffic, better conversion, and higher revenue.</p>
+        </div>
+      </div>
+      <div class="grid case-grid">
+        <div class="case-card">
+          <h3>Retail Launch</h3>
+          <p class="meta">Product launch, paid media, and email activation.</p>
+          <div class="metrics">
+            <div class="metric"><strong>+320%</strong><span>Traffic growth</span></div>
+            <div class="metric"><strong>+76%</strong><span>Conversion lift</span></div>
+            <div class="metric"><strong>+180%</strong><span>Revenue uplift</span></div>
+          </div>
+        </div>
+        <div class="case-card">
+          <h3>SaaS Scale</h3>
+          <p class="meta">Demand generation, SEO, and lifecycle marketing.</p>
+          <div class="metrics">
+            <div class="metric"><strong>+240%</strong><span>Qualified leads</span></div>
+            <div class="metric"><strong>+56%</strong><span>Demo requests</span></div>
+            <div class="metric"><strong>+40%</strong><span>ARR growth</span></div>
+          </div>
+        </div>
+        <div class="case-card">
+          <h3>Local Brand</h3>
+          <p class="meta">Community growth, paid social, and conversion optimization.</p>
+          <div class="metrics">
+            <div class="metric"><strong>+180%</strong><span>Lead volume</span></div>
+            <div class="metric"><strong>+92%</strong><span>ROAS</span></div>
+            <div class="metric"><strong>+65%</strong><span>Client retention</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Pricing calculator</h2>
+          <p>Select the services you need and see an estimated monthly investment in real time.</p>
+        </div>
+      </div>
+      <div class="calculator">
+        <div class="calculator-panel">
+          <label class="service-option">
+            <div>
+              <span>SEO</span>
+              <small>Strong organic growth</small>
+            </div>
+            <input type="checkbox" data-price="1800" checked />
+          </label>
+          <label class="service-option">
+            <div>
+              <span>Paid Ads</span>
+              <small>Performance media management</small>
+            </div>
+            <input type="checkbox" data-price="2200" checked />
+          </label>
+          <label class="service-option">
+            <div>
+              <span>Social Media</span>
+              <small>Content, engagement, and reach</small>
+            </div>
+            <input type="checkbox" data-price="1500" />
+          </label>
+          <label class="service-option">
+            <div>
+              <span>Web Design</span>
+              <small>Optimized site experience</small>
+            </div>
+            <input type="checkbox" data-price="2400" />
+          </label>
+          <label class="service-option">
+            <div>
+              <span>Email Marketing</span>
+              <small>Automated funnels and nurture</small>
+            </div>
+            <input type="checkbox" data-price="1200" />
+          </label>
+          <label class="service-option">
+            <div>
+              <span>Analytics</span>
+              <small>Tracking, reporting, and insights</small>
+            </div>
+            <input type="checkbox" data-price="1000" />
+          </label>
+        </div>
+        <div class="calculator-summary">
+          <h3>Estimated monthly investment</h3>
+          <div class="total" id="calculator-total">$7,100</div>
+          <p>Adjust your package to match your goals. This estimate reflects typical engagement pricing and can be tailored to your project scope.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Meet the team</h2>
+          <p>Creative operators, analysts, and growth specialists working together to build smarter campaigns.</p>
+        </div>
+      </div>
+      <div class="grid team-grid">
+        <div class="team-card">
+          <div class="avatar">AJ</div>
+          <h3>Ari Jensen</h3>
+          <span>Founder & Strategy Lead</span>
+          <p>Guides brand vision and growth strategy with a focus on measurable performance and scalable campaigns.</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">MJ</div>
+          <h3>Mira Jones</h3>
+          <span>Head of Creative</span>
+          <p>Designs standout digital experiences and campaigns that speak to audiences with clarity and impact.</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">TN</div>
+          <h3>Tariq Nguyen</h3>
+          <span>Analytics Director</span>
+          <p>Turns performance data into actionable insights, tracking growth and optimizing every campaign.</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">LZ</div>
+          <h3>Leah Zhao</h3>
+          <span>Media & Growth Lead</span>
+          <p>Builds acquisition funnels that drive traffic, capture demand, and scale ROI across channels.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Performance counters</h2>
+          <p>Our results-driven work has helped clients win attention, launch campaigns, and grow revenue.</p>
+        </div>
+      </div>
+      <div class="counters" id="counter-section">
+        <div class="counter-card">
+          <strong data-target="280">0</strong>
+          <span>Clients served</span>
+        </div>
+        <div class="counter-card">
+          <strong data-target="620">0</strong>
+          <span>Campaigns run</span>
+        </div>
+        <div class="counter-card">
+          <strong data-target="15">0</strong>
+          <span>Revenue generated (M)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Contact us</h2>
+          <p>Start your next campaign with a structured intake process and fast response from our team.</p>
+        </div>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-panel">
+          <div class="stepper">
+            <button class="active" data-step="1">1. Choose services</button>
+            <button data-step="2">2. Contact details</button>
+            <button data-step="3">3. Confirm</button>
+          </div>
+
+          <div class="step-panel active" data-panel="1">
+            <label class="service-option">
+              <div>
+                <span>SEO</span>
+                <small>Organic growth strategy</small>
+              </div>
+              <input type="checkbox" name="contact-service" value="SEO" checked />
+            </label>
+            <label class="service-option">
+              <div>
+                <span>Paid Ads</span>
+                <small>Conversion-focused media</small>
+              </div>
+              <input type="checkbox" name="contact-service" value="Paid Ads" />
+            </label>
+            <label class="service-option">
+              <div>
+                <span>Social Media</span>
+                <small>Campaigns and community</small>
+              </div>
+              <input type="checkbox" name="contact-service" value="Social Media" />
+            </label>
+            <label class="service-option">
+              <div>
+                <span>Web Design</span>
+                <small>Digital experience upgrades</small>
+              </div>
+              <input type="checkbox" name="contact-service" value="Web Design" />
+            </label>
+          </div>
+
+          <div class="step-panel" data-panel="2">
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" type="text" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="contact-company">Company</label>
+              <input id="contact-company" type="text" placeholder="Company name" />
+            </div>
+            <div class="field">
+              <label for="contact-message">Project brief</label>
+              <textarea id="contact-message" placeholder="What are you looking to achieve?"></textarea>
+            </div>
+          </div>
+
+          <div class="step-panel" data-panel="3">
+            <div class="confirm-list">
+              <div><span>Selected services</span><strong id="confirm-services">SEO</strong></div>
+              <div><span>Name</span><strong id="confirm-name">-</strong></div>
+              <div><span>Email</span><strong id="confirm-email">-</strong></div>
+              <div><span>Company</span><strong id="confirm-company">-</strong></div>
+              <div><span>Notes</span><strong id="confirm-message">-</strong></div>
+            </div>
+            <a href="#" class="btn">Submit request</a>
+          </div>
+        </div>
+
+        <aside class="contact-sidebar">
+          <h3>Ready to launch?</h3>
+          <p>Choose the services that fit your growth goals, share the details, and we�ll follow up with a proposal tailored to your vision.</p>
+          <div class="metric" style="margin-top: 18px;">
+            <strong>Fast response</strong>
+            <span>Typically within 24 hours for new inquiries.</span>
+          </div>
+          <div class="metric" style="margin-top: 14px;">
+            <strong>Strategy alignment</strong>
+            <span>We align every recommendation with your audience, budget, and long-term goals.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <p><strong>SIGNAL Agency</strong> � Modern digital marketing for ambitious brands.</p>
+        <p>� 2026 SIGNAL Agency. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const phrases = [
+      'We Grow Brands',
+      'We Drive Traffic',
+      'We Build Futures'
+    ];
+    let currentPhrase = 0;
+    const typewriterEl = document.getElementById('typewriter-text');
+
+    function animateTypewriter() {
+      const phrase = phrases[currentPhrase];
+      let index = 0;
+      typewriterEl.textContent = '';
+
+      const typeInterval = setInterval(() => {
+        typewriterEl.textContent += phrase[index];
+        index++;
+        if (index === phrase.length) {
+          clearInterval(typeInterval);
+          setTimeout(() => {
+            const deleteInterval = setInterval(() => {
+              typewriterEl.textContent = typewriterEl.textContent.slice(0, -1);
+              if (typewriterEl.textContent.length === 0) {
+                clearInterval(deleteInterval);
+                currentPhrase = (currentPhrase + 1) % phrases.length;
+                setTimeout(animateTypewriter, 300);
+              }
+            }, 50);
+          }, 1400);
+        }
+      }, 90);
+    }
+
+    animateTypewriter();
+
+    function updateCalculator() {
+      const checkboxes = document.querySelectorAll('.calculator-panel input[type="checkbox"]');
+      const totalEl = document.getElementById('calculator-total');
+      let total = 0;
+      checkboxes.forEach(input => {
+        if (input.checked) {
+          total += Number(input.dataset.price) || 0;
+        }
+      });
+      totalEl.textContent = `$${total.toLocaleString()}`;
+    }
+
+    document.querySelectorAll('.calculator-panel input[type="checkbox"]').forEach(input => {
+      input.addEventListener('change', updateCalculator);
+    });
+
+    updateCalculator();
+
+    const stepButtons = document.querySelectorAll('.stepper button');
+    const panels = document.querySelectorAll('.step-panel');
+    const confirmServices = document.getElementById('confirm-services');
+    const confirmName = document.getElementById('confirm-name');
+    const confirmEmail = document.getElementById('confirm-email');
+    const confirmCompany = document.getElementById('confirm-company');
+    const confirmMessage = document.getElementById('confirm-message');
+    const contactInputs = {
+      name: document.getElementById('contact-name'),
+      email: document.getElementById('contact-email'),
+      company: document.getElementById('contact-company'),
+      message: document.getElementById('contact-message')
+    };
+
+    function activateStep(step) {
+      stepButtons.forEach(button => button.classList.toggle('active', button.dataset.step === step));
+      panels.forEach(panel => panel.classList.toggle('active', panel.dataset.panel === step));
+      if (step === '3') {
+        const selected = Array.from(document.querySelectorAll('.contact-panel input[name="contact-service"]:checked')).map(el => el.value);
+        confirmServices.textContent = selected.length ? selected.join(', ') : 'No services selected';
+        confirmName.textContent = contactInputs.name.value || '-';
+        confirmEmail.textContent = contactInputs.email.value || '-';
+        confirmCompany.textContent = contactInputs.company.value || '-';
+        confirmMessage.textContent = contactInputs.message.value || '-';
+      }
+    }
+
+    stepButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        activateStep(button.dataset.step);
+      });
+    });
+
+    const counters = document.querySelectorAll('.counter-card strong');
+    let countersStarted = false;
+    const counterSection = document.getElementById('counter-section');
+
+    function animateCounters() {
+      if (countersStarted) return;
+      const triggerPoint = counterSection.getBoundingClientRect().top + window.scrollY - window.innerHeight + 120;
+      if (window.scrollY >= triggerPoint) {
+        countersStarted = true;
+        counters.forEach(counter => {
+          const target = Number(counter.dataset.target);
+          const step = Math.max(1, Math.floor(target / 120));
+          let current = 0;
+          const interval = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              counter.textContent = target;
+              clearInterval(interval);
+            } else {
+              counter.textContent = current;
+            }
+          }, 25);
+        });
+      }
+    }
+
+    window.addEventListener('scroll', animateCounters);
+    window.addEventListener('load', animateCounters);
+  </script>
+</body>
+</html>
