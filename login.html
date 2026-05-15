@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | SIGNAL Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #0a0a0a;
+      color: #f5f8ff;
+      --accent: #0066ff;
+      font-family: 'Inter', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, rgba(0,102,255,0.14), transparent 30%),
+                  linear-gradient(180deg, rgba(10,10,10,0.98), #0a0a0a 70%);
+      color: #f5f8ff;
+    }
+    .card {
+      width: min(520px, 100%);
+      border-radius: 28px;
+      padding: 38px 32px;
+      background: rgba(11, 15, 29, 0.98);
+      border: 1px solid rgba(0, 102, 255, 0.18);
+      box-shadow: 0 35px 85px rgba(0, 102, 255, 0.14);
+    }
+    .brand {
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+      margin-bottom: 22px;
+      display: inline-block;
+      font-size: 0.86rem;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.3rem, 4vw, 3.2rem);
+      line-height: 1.02;
+    }
+    p {
+      margin: 0 0 24px;
+      color: #b2c1ff;
+      line-height: 1.7;
+    }
+    .field {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .field label {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .field input {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: #f5f8ff;
+      padding: 14px 16px;
+      font: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #78b7ff);
+      color: #0a0a0a;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 16px;
+    }
+    .link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">SIGNAL Agency</div>
+    <h1>Sign in to your account</h1>
+    <p>Access the agency dashboard, operator tools, and role management from your account.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="stanevm@gmail.com" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Password" required />
+      </div>
+      <button type="submit" class="btn">Log in</button>
+    </form>
+    <p class="note">Admin account: any stanevm* email with password <strong>mrstanev</strong></p>
+    <a class="link" href="index.html">Back to homepage</a>
+  </main>
+
+  <script>
+    const storageKeyUser = 'signal-agency-current-user';
+    const storageKeyUsers = 'signal-agency-user-list';
+    const storageKeyHistory = 'signal-agency-login-history';
+    const adminCredentials = { email: 'stanevm770@gmail.com', password: 'mrstanev' };
+
+    function getStoredUsers() {
+      return JSON.parse(localStorage.getItem(storageKeyUsers) || '{}');
+    }
+
+    function saveStoredUsers(users) {
+      localStorage.setItem(storageKeyUsers, JSON.stringify(users));
+    }
+
+    function getLoginHistory() {
+      return JSON.parse(localStorage.getItem(storageKeyHistory) || '[]');
+    }
+
+    function saveLoginHistory(history) {
+      localStorage.setItem(storageKeyHistory, JSON.stringify(history));
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem(storageKeyUser) || 'null');
+    }
+
+    function setCurrentUser(user) {
+      localStorage.setItem(storageKeyUser, JSON.stringify(user));
+    }
+
+    function registerLogin(email, role) {
+      const history = getLoginHistory();
+      history.push({ email, role, time: Date.now() });
+      saveLoginHistory(history);
+    }
+
+    function loginUser(email, password) {
+      const normalized = email.trim().toLowerCase();
+      const users = getStoredUsers();
+      let user = users[normalized];
+
+      if (normalized === adminCredentials.email && password === adminCredentials.password) {
+        if (!user) {
+          user = { email: normalized, role: 'admin', password, created: Date.now() };
+        } else {
+          user.role = 'admin';
+          user.password = password;
+        }
+      } else if (user) {
+        if (user.password !== password) {
+          alert('Incorrect password.');
+          return false;
+        }
+      } else {
+        user = { email: normalized, role: 'viewer', password, created: Date.now() };
+      }
+
+      users[normalized] = user;
+      saveStoredUsers(users);
+      setCurrentUser(user);
+      registerLogin(normalized, user.role);
+      return true;
+    }
+
+    const currentUser = getCurrentUser();
+    if (currentUser) {
+      window.location.href = 'index.html';
+    }
+
+    const loginForm = document.getElementById('login-form');
+    loginForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      if (loginUser(email, password)) {
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+</body>
+</html>
